@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product analytics · Dawood Sabiry</title>
+<meta name="claude:search" content="A case study page with two product analytics studies: a purchase funnel for an online merchandise store built in BigQuery, and the readout of a mobile game A/B test. It shows funnel steps, device conversion and retention as bar charts, with recommendations. It reads like a data analyst&#x27;s project write-up.">
+<meta name="description" content="BigQuery funnel analysis of the Google Merchandise Store and an A/B test readout: 0.79% of sessions buy; a later paywall cut 7-day retention.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Product analytics · Dawood Sabiry">
+<meta property="og:description" content="BigQuery funnel analysis of the Google Merchandise Store and an A/B test readout: 0.79% of sessions buy; a later paywall cut 7-day retention.">
+<meta property="og:image" content="https://sabiry.github.io/assets/preview.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.band{background:var(--c);color:#fff;padding-block:56px 48px}
+.band .tag{color:#fff;opacity:.92}
+.band h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.02em;margin-top:12px;max-width:900px}
+.band p{max-width:720px;font-size:18px;margin:16px 0 0;opacity:.95}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:32px}
+.figs div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:16px}
+.figs b{display:block;font:700 clamp(22px,3vw,30px) "JetBrains Mono",monospace}
+.figs span{font-size:14px;opacity:.95}
+.body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:40px 72px}
+.body .card{padding:28px}
+.body h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
+.body p,.body li{max-width:75ch}
+.body ol,.body ul{padding-left:20px;margin:0}
+.body li{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px;margin-top:8px}
+.chart h3{font-size:16px;margin-bottom:4px}
+.chart .bar{grid-template-columns:minmax(90px,170px) minmax(0,1fr) 70px}
+.chart img{border-radius:10px;background:#fff;margin-top:8px}
+.rec{border-left:0;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.back{display:inline-block;margin-bottom:18px;color:#fff;font:600 14px Inter,sans-serif}
+.next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+small.src{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body style="--c:#c2410c">
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">DAWOOD SABIRY <span>// DATA ANALYST</span></a>
+<nav aria-label="Main"><a href="../index.html#work">WORK</a><a href="../index.html#experience">EXPERIENCE</a><a href="../index.html#contact">CONTACT</a><a class="btn main" href="../cv/Dawood_Sabiry_CV.pdf">CV ↓</a></nav>
+</div></header>
+
+<div class="band"><div class="wrap">
+<a class="back" href="../index.html#work">← All projects</a>
+<p class="tag" style="margin:0">PRJ-04 // PRODUCT · BIGQUERY + A/B TEST</p>
+<h1>Shoppers drop off before checkout, and a later paywall cut retention</h1>
+<p>Two questions a product analyst answers every week: where do visitors drop out on the way to buying, and did a product change actually work?</p>
+<div class="figs"><div><b>0.79%</b><span>of sessions end in a purchase</span></div><div><b>19.7%</b><span>of product viewers add to cart</span></div><div><b>−0.82 pts</b><span>7-day retention at level 40</span></div><div><b>p = 0.002</b><span>so the result is real</span></div></div>
+</div></div>
+
+<main class="wrap body">
+<div class="two"><div class="card"><h2>The question</h2><p>On the Google Merchandise Store, where do visitors drop out between landing and paying? And in the Cookie Cats game, did moving the first paywall gate from level 30 to level 40 change player retention?</p></div>
+<div class="card"><h2>The data</h2><p>Google&#x27;s GA4 sample e-commerce data in BigQuery (360k sessions and $362k revenue, November 2020 to January 2021), and the Cookie Cats A/B test (90,189 players randomly given the gate at level 30 or 40).</p></div></div>
+<div class="card"><h2>What I did</h2><ol><li>Rebuilt sessions in BigQuery from user_pseudo_id and ga_session_id, pulled out of the nested event_params array with <b>UNNEST</b>.</li><li>Built a <b>strict</b> funnel (a session counts at a step only if it reached every earlier one), split by device and traffic source, plus category performance and weekly retention.</li><li>For the A/B test, fixed 7-day retention as the main metric before looking, and checked the 50/50 split (sample ratio mismatch).</li><li>Ran a two-proportion z-test with confidence intervals, a bootstrap, the minimum detectable effect, and a Mann-Whitney test on skewed game rounds.</li><li>Wrote each result as a one-line decision.</li></ol></div>
+<div><h2 style="margin:12px 0">What I found</h2><div class="charts"><div class="card chart"><h3>Purchase funnel: % of all sessions reaching each step</h3><div class="bar"><span>Session</span><span class="track"><span class="fill dim" style="display:block;width:100.0%"></span></span><b>100%</b></div><div class="bar"><span>Viewed item</span><span class="track"><span class="fill dim" style="display:block;width:21.4%"></span></span><b>21.4%</b></div><div class="bar"><span>Added to cart</span><span class="track"><span class="fill" style="display:block;width:4.2%"></span></span><b>4.21%</b></div><div class="bar"><span>Began checkout</span><span class="track"><span class="fill dim" style="display:block;width:1.6%"></span></span><b>1.65%</b></div><div class="bar"><span>Added payment</span><span class="track"><span class="fill dim" style="display:block;width:1.1%"></span></span><b>1.07%</b></div><div class="bar"><span>Purchased</span><span class="track"><span class="fill dim" style="display:block;width:0.8%"></span></span><b>0.79%</b></div><small class="src">Weakest step: only 19.7% of product viewers add to cart. Checkout itself completes well.</small></div><div class="card chart"><h3>Session-to-purchase conversion by device</h3><div class="bar"><span>Mobile</span><span class="track"><span class="fill" style="display:block;width:82.0%"></span></span><b>0.82%</b></div><div class="bar"><span>Tablet</span><span class="track"><span class="fill dim" style="display:block;width:77.0%"></span></span><b>0.77%</b></div><div class="bar"><span>Desktop</span><span class="track"><span class="fill dim" style="display:block;width:77.0%"></span></span><b>0.77%</b></div><small class="src">Almost the same everywhere: mobile isn&#x27;t the problem.</small></div><div class="card chart"><h3>A/B test: 7-day retention</h3><div class="bar"><span>Gate at level 30</span><span class="track"><span class="fill" style="display:block;width:76.1%"></span></span><b>19.02%</b></div><div class="bar"><span>Gate at level 40</span><span class="track"><span class="fill dim" style="display:block;width:72.8%"></span></span><b>18.20%</b></div><small class="src">−0.82 pts (95% CI −1.33 to −0.31), p = 0.002, larger than the 0.73 pts the test could detect.</small></div></div></div>
+<div class="card rec"><h2>Recommendation</h2><p>For the store: work on the top of the funnel (product discovery and product pages, starting with high-traffic, low-converting categories like Bags) and leave checkout alone. For the game: keep the gate at level 30.</p></div>
+<div class="card"><h2>Limits and next steps</h2><ul><li>The GA4 sample is obfuscated by Google, so totals are indicative.</li><li>Tracking gap: the strict funnel finds 2,848 purchasing sessions against 4,543 purchases, worth raising with the data team.</li><li>The game data has no revenue, which a real launch decision would also check.</li></ul></div>
+<div class="card next">
+<span><b>Tools:</b> BigQuery SQL, GA4, Python, pandas, SciPy, matplotlib, A/B testing</span>
+<span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn main" href="https://github.com/Sabiry/product-analytics-ab-test">Code on GitHub</a>
+<a class="btn" href="luxlens.html">Next: LuxLens →</a></span>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Dawood Sabiry · Data Analyst · Quetta, Pakistan</span><span><a href="../index.html">Back to home</a></span></div></footer>
+</body>
+</html>

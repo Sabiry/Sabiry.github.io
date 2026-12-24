@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuxLens · Dawood Sabiry</title>
+<meta name="claude:search" content="A case study page about LuxLens, an analytics tool for a live online thrift store. It shows the store&#x27;s stock value, listing quality checks and visitor funnel as figures and charts, with a recommendation. It reads like a data analyst&#x27;s project write-up.">
+<meta name="description" content="LuxLens connects to a live Shopify thrift store and tells the owner what to fix, discount and restock.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LuxLens · Dawood Sabiry">
+<meta property="og:description" content="LuxLens connects to a live Shopify thrift store and tells the owner what to fix, discount and restock.">
+<meta property="og:image" content="https://sabiry.github.io/assets/preview.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.band{background:var(--c);color:#fff;padding-block:56px 48px}
+.band .tag{color:#fff;opacity:.92}
+.band h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.02em;margin-top:12px;max-width:900px}
+.band p{max-width:720px;font-size:18px;margin:16px 0 0;opacity:.95}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:32px}
+.figs div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:16px}
+.figs b{display:block;font:700 clamp(22px,3vw,30px) "JetBrains Mono",monospace}
+.figs span{font-size:14px;opacity:.95}
+.body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:40px 72px}
+.body .card{padding:28px}
+.body h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
+.body p,.body li{max-width:75ch}
+.body ol,.body ul{padding-left:20px;margin:0}
+.body li{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px;margin-top:8px}
+.chart h3{font-size:16px;margin-bottom:4px}
+.chart .bar{grid-template-columns:minmax(90px,170px) minmax(0,1fr) 70px}
+.chart img{border-radius:10px;background:#fff;margin-top:8px}
+.rec{border-left:0;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.back{display:inline-block;margin-bottom:18px;color:#fff;font:600 14px Inter,sans-serif}
+.next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+small.src{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body style="--c:#0369a1">
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">DAWOOD SABIRY <span>// DATA ANALYST</span></a>
+<nav aria-label="Main"><a href="../index.html#work">WORK</a><a href="../index.html#experience">EXPERIENCE</a><a href="../index.html#contact">CONTACT</a><a class="btn main" href="../cv/Dawood_Sabiry_CV.pdf">CV ↓</a></nav>
+</div></header>
+
+<div class="band"><div class="wrap">
+<a class="back" href="../index.html#work">← All projects</a>
+<p class="tag" style="margin:0">PRJ-01 // LIVE RETAIL · SHOPIFY</p>
+<h1>LuxLens: a live store&#x27;s listings and checkout were losing sales</h1>
+<p>Lux Wear sells one-of-a-kind, pre-loved outdoor and sportswear online across Pakistan. I built LuxLens, a Python and SQL tool on the store&#x27;s live data, from its first week online.</p>
+<div class="figs"><div><b>Rs 318,513</b><span>stock value, 50 live items</span></div><div><b>46%</b><span>expected gross margin</span></div><div><b>23 / 50</b><span>listings passing every check</span></div><div><b>9 → 2</b><span>reached checkout → ordered</span></div></div>
+</div></div>
+
+<main class="wrap body">
+<div class="two"><div class="card"><h2>The question</h2><p>Every item in a thrift store is a single piece, so normal retail tools built around reordering the same product don&#x27;t fit. The owner needed to know what&#x27;s in stock and what it&#x27;s worth, which listings hurt sales, where shoppers drop off, what is getting old, and later, what to buy more of.</p></div>
+<div class="card"><h2>The data</h2><p>Live data from the store&#x27;s Shopify account: products (with condition, brand, size, measurements and cost), orders and their items through the Shopify Admin GraphQL API, and daily visitors and funnel steps through ShopifyQL. No customer names, phones, emails or addresses are downloaded.</p></div></div>
+<div class="card"><h2>What I did</h2><ol><li>Wrote a fetcher that pulls products, orders and visitor stats from the Shopify API into CSV files.</li><li>Built a SQLite model with one clean row per item, defining once what counts as listed, sold, days listed and margin.</li><li>Wrote six modules: catalogue snapshot, listing quality audit, visitors and checkout, stock aging with markdown rules, time to sell, and a sourcing guide.</li><li>Used <b>Kaplan-Meier survival analysis</b> for time to sell, so unsold items count as "not sold yet" instead of being dropped.</li><li>Made the sales modules switch on automatically at 15 and 30 sales, so the report never ranks stock from two sales.</li><li>Produced a one-file HTML report for the owner, plus a demo data generator so anyone can run the project.</li></ol></div>
+<div><h2 style="margin:12px 0">What I found</h2><div class="charts"><div class="card chart"><h3>Listing quality: share of live listings passing each check</h3><img src="../assets/img/luxlens-listing-quality.png" alt="Bar chart: 70% of listings are in their category collection, 82% have a cost recorded, 96% have four or more photos, 98% have measurements, and all pass the other checks." loading="lazy"></div><div class="card chart"><h3>Visitors since launch and visits per day</h3><img src="../assets/img/luxlens-funnel.png" alt="Funnel since 18 December 2026: 85 visits, 10 added to cart, 9 reached checkout, 2 ordered; and a line of visits per day." loading="lazy"></div><div class="card chart"><h3>Live stock by category and price</h3><img src="../assets/img/luxlens-catalogue.png" alt="Bar chart of live items by category, with jackets and shoes the largest, and a dot chart of each item&#x27;s price by category." loading="lazy"></div><div class="card chart"><h3>Checkout is the step that leaks</h3><div class="bar"><span>Visits</span><span class="track"><span class="fill dim" style="display:block;width:100.0%"></span></span><b>85</b></div><div class="bar"><span>Added to cart</span><span class="track"><span class="fill dim" style="display:block;width:11.8%"></span></span><b>10</b></div><div class="bar"><span>Reached checkout</span><span class="track"><span class="fill dim" style="display:block;width:10.6%"></span></span><b>9</b></div><div class="bar"><span>Ordered</span><span class="track"><span class="fill" style="display:block;width:2.4%"></span></span><b>2</b></div><small class="src">Since launch on 18 December 2026. Only 22% of visits that reach checkout finish the order.</small></div></div></div>
+<div class="card rec"><h2>Recommendation</h2><p>Add the 15 tops and shorts to their category collections so shoppers can find them, fill in the cost for the 9 items without one, start stocking the empty Women&#x27;s section, and make the manual payment steps at checkout (bank, JazzCash, EasyPaisa) as simple as possible.</p></div>
+<div class="card"><h2>Limits and next steps</h2><ul><li>The store is days old, so the visitor numbers are small and will move as traffic grows.</li><li>Time to sell and the sourcing guide switch on at 15 and 30 sales; the report already shows the progress.</li><li>Next: a photo-to-listing module that drafts listings from product photos, and a price model at 100+ sales.</li></ul></div>
+<div class="card next">
+<span><b>Tools:</b> Python, SQL (SQLite), Shopify Admin GraphQL API, ShopifyQL, pandas, matplotlib, survival analysis</span>
+<span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn main" href="https://github.com/Sabiry/luxlens">Code on GitHub</a>
+<a class="btn" href="olist.html">Next: Olist retention →</a></span>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Dawood Sabiry · Data Analyst · Quetta, Pakistan</span><span><a href="../index.html">Back to home</a></span></div></footer>
+</body>
+</html>

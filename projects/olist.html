@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist retention · Dawood Sabiry</title>
+<meta name="claude:search" content="A case study page analysing about 100,000 e-commerce orders to test whether late deliveries reduce repeat purchases. It shows review scores and return rates as bar charts, a recommendation and limitations. It reads like a data analyst&#x27;s project write-up.">
+<meta name="description" content="SQL and Python analysis of 100k Olist orders: late deliveries halve review scores, while only 2.2% of customers ever return.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Olist retention · Dawood Sabiry">
+<meta property="og:description" content="SQL and Python analysis of 100k Olist orders: late deliveries halve review scores, while only 2.2% of customers ever return.">
+<meta property="og:image" content="https://sabiry.github.io/assets/preview.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.band{background:var(--c);color:#fff;padding-block:56px 48px}
+.band .tag{color:#fff;opacity:.92}
+.band h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.02em;margin-top:12px;max-width:900px}
+.band p{max-width:720px;font-size:18px;margin:16px 0 0;opacity:.95}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:32px}
+.figs div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:16px}
+.figs b{display:block;font:700 clamp(22px,3vw,30px) "JetBrains Mono",monospace}
+.figs span{font-size:14px;opacity:.95}
+.body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:40px 72px}
+.body .card{padding:28px}
+.body h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
+.body p,.body li{max-width:75ch}
+.body ol,.body ul{padding-left:20px;margin:0}
+.body li{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px;margin-top:8px}
+.chart h3{font-size:16px;margin-bottom:4px}
+.chart .bar{grid-template-columns:minmax(90px,170px) minmax(0,1fr) 70px}
+.chart img{border-radius:10px;background:#fff;margin-top:8px}
+.rec{border-left:0;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.back{display:inline-block;margin-bottom:18px;color:#fff;font:600 14px Inter,sans-serif}
+.next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+small.src{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body style="--c:#9d174d">
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">DAWOOD SABIRY <span>// DATA ANALYST</span></a>
+<nav aria-label="Main"><a href="../index.html#work">WORK</a><a href="../index.html#experience">EXPERIENCE</a><a href="../index.html#contact">CONTACT</a><a class="btn main" href="../cv/Dawood_Sabiry_CV.pdf">CV ↓</a></nav>
+</div></header>
+
+<div class="band"><div class="wrap">
+<a class="back" href="../index.html#work">← All projects</a>
+<p class="tag" style="margin:0">PRJ-02 // E-COMMERCE · 100K ORDERS</p>
+<h1>Late deliveries halve review scores, but they&#x27;re not why customers don&#x27;t return</h1>
+<p>An online marketplace wanted more repeat customers and suspected late deliveries were driving them away. I tested that with SQL and Python on its real order history.</p>
+<div class="figs"><div><b>2.2%</b><span>of customers ever buy again</span></div><div><b>6.8%</b><span>of orders arrive late</span></div><div><b>4.26 → 2.16</b><span>review stars: on time vs late</span></div><div><b>≈ R$ 4,100</b><span>repeat revenue lost to lateness</span></div></div>
+</div></div>
+
+<main class="wrap body">
+<div class="two"><div class="card"><h2>The question</h2><p>Does a late first delivery make customers less likely to come back, and how much revenue does that cost?</p></div>
+<div class="card"><h2>The data</h2><p>The Olist Brazilian e-commerce dataset: 94,983 customers, 98,199 valid orders and R$ 15.7M in revenue from September 2016 to September 2018, with items, payments, reviews and delivery dates.</p></div></div>
+<div class="card"><h2>What I did</h2><ol><li>Built a SQL model with every metric defined once, counting customers by <b>customer_unique_id</b> (Olist gives each order a new customer_id, which would make every customer look new).</li><li>Counted a return only on a later day, and only within 180 days, judged for customers who had 180 days of data, so recent customers don't look disloyal.</li><li>Ran cohort retention, review scores by delivery delay, state and category breakdowns, and RFM customer segments.</li><li>Tested the gap with a chi-square test and a bootstrap confidence interval, then compared late and on-time customers <b>within each state</b> (Mantel-Haenszel) so remote states don't distort the result.</li><li>Estimated the revenue at stake: lost returning customers × the average value of a returning customer.</li></ol></div>
+<div><h2 style="margin:12px 0">What I found</h2><div class="charts"><div class="card chart"><h3>Average review score: first order on time vs late</h3><div class="bar"><span>On time</span><span class="track"><span class="fill dim" style="display:block;width:85.2%"></span></span><b>4.26</b></div><div class="bar"><span>Late</span><span class="track"><span class="fill" style="display:block;width:43.2%"></span></span><b>2.16</b></div><small class="src">Out of 5 stars. Mann-Whitney test p &lt; 0.001.</small></div><div class="card chart"><h3>Customers who came back within 180 days</h3><div class="bar"><span>On-time first order</span><span class="track"><span class="fill dim" style="display:block;width:80.4%"></span></span><b>2.01%</b></div><div class="bar"><span>Late first order</span><span class="track"><span class="fill" style="display:block;width:62.8%"></span></span><b>1.57%</b></div><small class="src">−0.44 pts (95% CI −0.79 to −0.02); −0.37 pts within states; chi-square p = 0.06, so only borderline.</small></div></div></div>
+<div class="card rec"><h2>Recommendation</h2><p>Treat on-time delivery as a reputation and new-customer problem, not a retention one. Set more realistic delivery estimates and fix logistics in the states with the highest late rates, then measure the effect on review scores and new-customer conversion, ideally with an A/B test of delivery estimates.</p></div>
+<div class="card"><h2>Limits and next steps</h2><ul><li>Observational data: the gap is associated with lateness, not proven to be caused by it.</li><li>The revenue figure assumes the state-adjusted gap is caused by lateness.</li><li>One marketplace in Brazil, 2016–2018.</li></ul></div>
+<div class="card next">
+<span><b>Tools:</b> SQL (SQLite), Python, pandas, SciPy, matplotlib, cohort analysis, RFM</span>
+<span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn main" href="https://github.com/Sabiry/olist-retention-analysis">Code on GitHub</a>
+<a class="btn" href="credit-risk.html">Next: Credit risk →</a></span>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Dawood Sabiry · Data Analyst · Quetta, Pakistan</span><span><a href="../index.html">Back to home</a></span></div></footer>
+</body>
+</html>

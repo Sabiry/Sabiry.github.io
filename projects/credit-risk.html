@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit risk · Dawood Sabiry</title>
+<meta name="claude:search" content="A case study page about scoring the credit risk of 307,000 loan applications and setting a profit-based approval cut-off. It shows model scores, risk grades and fairness checks as bar charts, with a recommendation. It reads like a data analyst&#x27;s project write-up.">
+<meta name="description" content="Credit risk scoring on 307k Home Credit applications: AUC 0.768 and an approval rule that cuts defaults from 8.1% to 5.0%.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Credit risk · Dawood Sabiry">
+<meta property="og:description" content="Credit risk scoring on 307k Home Credit applications: AUC 0.768 and an approval rule that cuts defaults from 8.1% to 5.0%.">
+<meta property="og:image" content="https://sabiry.github.io/assets/preview.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.band{background:var(--c);color:#fff;padding-block:56px 48px}
+.band .tag{color:#fff;opacity:.92}
+.band h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:-.02em;margin-top:12px;max-width:900px}
+.band p{max-width:720px;font-size:18px;margin:16px 0 0;opacity:.95}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:32px}
+.figs div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:16px}
+.figs b{display:block;font:700 clamp(22px,3vw,30px) "JetBrains Mono",monospace}
+.figs span{font-size:14px;opacity:.95}
+.body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:40px 72px}
+.body .card{padding:28px}
+.body h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
+.body p,.body li{max-width:75ch}
+.body ol,.body ul{padding-left:20px;margin:0}
+.body li{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:18px;margin-top:8px}
+.chart h3{font-size:16px;margin-bottom:4px}
+.chart .bar{grid-template-columns:minmax(90px,170px) minmax(0,1fr) 70px}
+.chart img{border-radius:10px;background:#fff;margin-top:8px}
+.rec{border-left:0;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.back{display:inline-block;margin-bottom:18px;color:#fff;font:600 14px Inter,sans-serif}
+.next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+small.src{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body style="--c:#15803d">
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">DAWOOD SABIRY <span>// DATA ANALYST</span></a>
+<nav aria-label="Main"><a href="../index.html#work">WORK</a><a href="../index.html#experience">EXPERIENCE</a><a href="../index.html#contact">CONTACT</a><a class="btn main" href="../cv/Dawood_Sabiry_CV.pdf">CV ↓</a></nav>
+</div></header>
+
+<div class="band"><div class="wrap">
+<a class="back" href="../index.html#work">← All projects</a>
+<p class="tag" style="margin:0">PRJ-03 // FINANCE · 307K LOANS</p>
+<h1>A profit-based approval rule raises a lender&#x27;s expected profit by 20%</h1>
+<p>A consumer lender wants to approve as many good customers as possible while keeping losses low. I scored the risk of each applicant and found where the approval cut-off should be.</p>
+<div class="figs"><div><b>0.768</b><span>model AUC (Gini 0.536)</span></div><div><b>15×</b><span>default rate, grade E vs grade A</span></div><div><b>+20%</b><span>expected profit vs approving all</span></div><div><b>8.1% → 5.0%</b><span>defaults among approved loans</span></div></div>
+</div></div>
+
+<main class="wrap body">
+<div class="two"><div class="card"><h2>The question</h2><p>Which applicants are risky, why, and where should the approval cut-off be to maximise profit, without treating groups unfairly?</p></div>
+<div class="card"><h2>The data</h2><p>The Home Credit Default Risk dataset: 307,511 loan applications with an 8.07% default rate, plus 1.7M records from the credit bureau about applicants&#x27; past loans. 14.3% of applicants have no bureau history.</p></div></div>
+<div class="card"><h2>What I did</h2><ol><li>Built features in SQL: each applicant's bureau history (past, overdue and bad loans, active debt) and lender ratios such as payment-to-income.</li><li>Fixed a data trap: <b>DAYS_EMPLOYED = 365243</b> is a placeholder (about 1,000 years) for pensioners, so I turned it into a flag instead of a number.</li><li>Compared logistic regression, gradient boosting, and gradient boosting without the external credit scores, on a held-out 20% test set (AUC, Gini, KS, calibration).</li><li>Explained the model with permutation importance and grouped applicants into risk grades A–E.</li><li>Built a profit curve (10% profit on a repaid loan, 60% loss on a default) and checked it against the simple break-even rule.</li><li>Left gender out of the model and checked approval rates by gender and age.</li></ol></div>
+<div><h2 style="margin:12px 0">What I found</h2><div class="charts"><div class="card chart"><h3>Model quality (AUC, test set)</h3><div class="bar"><span>Logistic regression</span><span class="track"><span class="fill dim" style="display:block;width:75.2%"></span></span><b>0.752</b></div><div class="bar"><span>Gradient boosting</span><span class="track"><span class="fill" style="display:block;width:76.8%"></span></span><b>0.768</b></div><div class="bar"><span>No external scores</span><span class="track"><span class="fill dim" style="display:block;width:73.5%"></span></span><b>0.735</b></div><small class="src">0.5 = random guessing, 1 = perfect.</small></div><div class="card chart"><h3>Default rate among approved loans</h3><div class="bar"><span>Approve everyone</span><span class="track"><span class="fill dim" style="display:block;width:80.7%"></span></span><b>8.07%</b></div><div class="bar"><span>Profit-based rule</span><span class="track"><span class="fill" style="display:block;width:49.9%"></span></span><b>4.99%</b></div><small class="src">Approving the lowest-risk 83.4% of applicants.</small></div><div class="card chart"><h3>Actual default rate by risk grade</h3><div class="bar"><span>Grade A (safest 30%)</span><span class="track"><span class="fill dim" style="display:block;width:6.3%"></span></span><b>1.9%</b></div><div class="bar"><span>Grade E (riskiest 10%)</span><span class="track"><span class="fill" style="display:block;width:94.0%"></span></span><b>28.2%</b></div></div><div class="card chart"><h3>Fairness check: approval rate under the rule</h3><div class="bar"><span>Women</span><span class="track"><span class="fill dim" style="display:block;width:86.1%"></span></span><b>86.1%</b></div><div class="bar"><span>Men</span><span class="track"><span class="fill dim" style="display:block;width:78.2%"></span></span><b>78.2%</b></div><div class="bar"><span>Under 25</span><span class="track"><span class="fill" style="display:block;width:64.8%"></span></span><b>64.8%</b></div><div class="bar"><span>55 and over</span><span class="track"><span class="fill dim" style="display:block;width:93.7%"></span></span><b>93.7%</b></div><small class="src">Gender is not a model input; the gaps mirror real differences in default rates, but need monitoring.</small></div></div></div>
+<div class="card rec"><h2>Recommendation</h2><p>Auto-approve grades A–B, send C–D to manual review or offer a smaller loan, and decline grade E. Set the cut-off near the break-even point and re-check it when margins or loss rates change. Before real use, test a version without age and monitor approval rates by gender and age.</p></div>
+<div class="card"><h2>Limits and next steps</h2><ul><li>Profit depends on the margin and loss assumptions; a real lender would use its own.</li><li>Only approved loans have outcomes, so rejected applicants are never seen (reject inference).</li><li>No application dates, so no time-based validation.</li></ul></div>
+<div class="card next">
+<span><b>Tools:</b> Python, scikit-learn, SQL (SQLite), pandas, matplotlib</span>
+<span style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn main" href="https://github.com/Sabiry/credit-risk-analysis">Code on GitHub</a>
+<a class="btn" href="product-analytics.html">Next: Product analytics →</a></span>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Dawood Sabiry · Data Analyst · Quetta, Pakistan</span><span><a href="../index.html">Back to home</a></span></div></footer>
+</body>
+</html>
